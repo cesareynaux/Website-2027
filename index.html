@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Creative portfolio — cases, about and contact." />
+    <title>CCC — Portfolio</title>
+    <link rel="preload" href="assets/fonts/HelveticaNeueLTPro-LtEx.otf" as="font" type="font/otf" crossorigin />
+    <link rel="preload" href="assets/fonts/HelveticaNeueLTPro-BlkEx.otf" as="font" type="font/otf" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=youtube-pages-1" />
+    <link rel="preload" href="assets/wallpaper01.png" as="image" />
+  </head>
+  <body class="video-loading">
+    <div class="home-background" aria-hidden="true"><video class="home-video" src="assets/home-background.mp4" poster="assets/wallpaper01.png" muted loop playsinline preload="auto"></video><video class="case-video" muted loop playsinline preload="none" hidden></video></div>
+    <div class="menu-backdrop" aria-hidden="true"></div>
+    <div class="loading-intro" aria-hidden="true"><img src="assets/loading/frame-0.png" alt="" width="3870" height="2176" /></div>
+    <noscript><style>.loading-intro { display: none; } .video-loading * { animation-play-state: running !important; }</style></noscript>
+    <header class="header"><a class="logo" href="#home" aria-label="Home"><img src="assets/symbol.svg" alt="CCC" width="57" height="19" /></a></header>
+    <main class="home">
+      <h1 class="home-statement">OBSESSED  WITH  MAKING  THINGS  BETTER</h1>
+      <div class="navigation">
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="main-menu" aria-expanded="false" disabled><img src="assets/menu-symbol.svg" alt="" width="36" height="34" /></button>
+      <nav class="menu" id="main-menu" aria-label="Main navigation" inert>
+        <div class="menu-item cases">
+          <a class="menu-link" href="#cases">Cases</a>
+          <div class="preview" aria-hidden="true"></div>
+        </div>
+        <div class="menu-item"><button class="menu-link" type="button" data-section="about">About</button></div>
+        <div class="menu-item contact-menu-item"><a class="menu-link" href="#contact">Contact</a><div class="preview contact-preview" aria-hidden="true"></div></div>
+      </nav>
+      </div>
+      <section class="portfolio-view" id="portfolio-view" aria-labelledby="portfolio-title" hidden>
+        <h1 class="portfolio-title sr-only" id="portfolio-title" tabindex="-1">Cases</h1>
+        <div class="portfolio-grid" id="portfolio-grid"></div>
+      </section>
+      <section class="project-view" id="project-view" aria-labelledby="project-title" hidden>
+        <div class="project-shell">
+          <a class="project-close" href="#cases" aria-label="Close project and return to Cases"><span aria-hidden="true"></span></a>
+          <article class="project-panel" tabindex="0" aria-label="Project content">
+            <div class="project-media" id="project-media"></div>
+            <div class="project-information">
+              <h1 class="project-title" id="project-title" tabindex="-1"></h1>
+              <div class="project-copy"><p class="project-lead" id="project-lead"></p><div class="project-description" id="project-description"></div></div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="project-view contact-view" id="contact-view" aria-labelledby="contact-title" hidden>
+        <div class="project-shell">
+          <article class="project-panel contact-panel" tabindex="0" aria-label="Contact">
+            <div class="contact-content">
+              <p class="contact-eyebrow">Contact</p>
+              <h1 id="contact-title" tabindex="-1">OBSESSED WITH<br />MAKING THINGS BETTER</h1>
+              <p class="contact-introduction">For projects, collaborations or a good conversation.</p>
+              <div class="contact-email-row">
+                <a class="contact-email" id="contact-email" aria-disabled="true">Your email here</a>
+                <button class="contact-copy" id="contact-copy" type="button" disabled aria-label="Copy email">Copy <span aria-hidden="true">↗</span></button>
+              </div>
+              <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
+              <nav class="contact-socials" aria-label="Social media">
+                <a data-social="instagram" aria-disabled="true">Instagram <span aria-hidden="true">↗</span></a>
+                <a data-social="linkedin" aria-disabled="true">LinkedIn <span aria-hidden="true">↗</span></a>
+                <a data-social="youtube" aria-disabled="true">YouTube <span aria-hidden="true">↗</span></a>
+              </nav>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="home-footer">
+      <p>© 2026 César Reynaux. All rights reserved.<br />Created with technical precision and human sensitivity. Driven by an obsession with making things better.<br />All third-party trademarks, logos and product names belong to their respective owners.</p>
+    </footer>
+    <dialog id="section-dialog">
+      <button class="close" aria-label="Close" type="button">×</button>
+      <h1></h1><p>Content coming soon.</p>
+    </dialog>
+    <script src="script.js?v=youtube-pages-1"></script>
+    <script src="projects.js?v=youtube-pages-1"></script>
+    <script src="contact.js?v=youtube-pages-1"></script>
+    <script src="portfolio.js?v=youtube-pages-1"></script>
+  </body>
+</html>
