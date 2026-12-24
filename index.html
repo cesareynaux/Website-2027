@@ -7,11 +7,11 @@
     <title>CCC — Portfolio</title>
     <link rel="preload" href="assets/fonts/HelveticaNeueLTPro-LtEx.otf" as="font" type="font/otf" crossorigin />
     <link rel="preload" href="assets/fonts/HelveticaNeueLTPro-BlkEx.otf" as="font" type="font/otf" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=youtube-pages-1" />
+    <link rel="stylesheet" href="styles.css?v=project-counter-black-17" />
     <link rel="preload" href="assets/wallpaper01.png" as="image" />
   </head>
   <body class="video-loading">
-    <div class="home-background" aria-hidden="true"><video class="home-video" src="assets/home-background.mp4" poster="assets/wallpaper01.png" muted loop playsinline preload="auto"></video><video class="case-video" muted loop playsinline preload="none" hidden></video></div>
+    <div class="home-background" aria-hidden="true"><video class="home-video" src="assets/home-banner-original.mp4?v=original-1" poster="assets/wallpaper01.png" muted loop playsinline preload="auto"></video><video class="case-video" muted loop playsinline preload="none" hidden></video></div>
     <div class="menu-backdrop" aria-hidden="true"></div>
     <div class="loading-intro" aria-hidden="true"><img src="assets/loading/frame-0.png" alt="" width="3870" height="2176" /></div>
     <noscript><style>.loading-intro { display: none; } .video-loading * { animation-play-state: running !important; }</style></noscript>
@@ -35,7 +35,6 @@
       </section>
       <section class="project-view" id="project-view" aria-labelledby="project-title" hidden>
         <div class="project-shell">
-          <a class="project-close" href="#cases" aria-label="Close project and return to Cases"><span aria-hidden="true"></span></a>
           <article class="project-panel" tabindex="0" aria-label="Project content">
             <div class="project-media" id="project-media"></div>
             <div class="project-information">
@@ -45,6 +44,11 @@
           </article>
         </div>
       </section>
+      <nav class="project-navigation" aria-label="Project navigation" hidden>
+        <p class="project-counter" aria-live="polite" aria-atomic="true"></p>
+        <a class="project-step project-step-previous" aria-label="Previous project" hidden><svg viewBox="0 0 24 48" aria-hidden="true"><path d="M21 3 3 24l18 21" /></svg></a>
+        <a class="project-step project-step-next" aria-label="Next project" hidden><svg viewBox="0 0 24 48" aria-hidden="true"><path d="m3 3 18 21L3 45" /></svg></a>
+      </nav>
       <section class="project-view contact-view" id="contact-view" aria-labelledby="contact-title" hidden>
         <div class="project-shell">
           <article class="project-panel contact-panel" tabindex="0" aria-label="Contact">
@@ -68,15 +72,21 @@
       </section>
     </main>
     <footer class="home-footer">
-      <p>© 2026 César Reynaux. All rights reserved.<br />Created with technical precision and human sensitivity. Driven by an obsession with making things better.<br />All third-party trademarks, logos and product names belong to their respective owners.</p>
+      <nav aria-label="Contact">
+        <a data-home-email href="mailto:cesareynaux@gmail.com" aria-label="Send an email to César Reynaux">Email</a>
+        <a data-social="instagram">Instagram</a>
+        <a data-social="linkedin">LinkedIn</a>
+        <a data-social="youtube">YouTube</a>
+      </nav>
+      <p>© 2026 César Reynaux. All rights reserved. Created with technical precision and human sensitivity.<br />Driven by an obsession with making things better. All third-party trademarks, logos and product names belong to their respective owners.</p>
     </footer>
     <dialog id="section-dialog">
       <button class="close" aria-label="Close" type="button">×</button>
       <h1></h1><p>Content coming soon.</p>
     </dialog>
     <script src="script.js?v=youtube-pages-1"></script>
-    <script src="projects.js?v=youtube-pages-1"></script>
+    <script src="projects.js?v=bmw-narrative-6"></script>
     <script src="contact.js?v=youtube-pages-1"></script>
-    <script src="portfolio.js?v=youtube-pages-1"></script>
+    <script src="portfolio.js?v=project-counter-12"></script>
   </body>
 </html>

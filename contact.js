@@ -15,6 +15,7 @@ window.siteContact = {
     email.textContent = details.email;
     email.href = `mailto:${details.email}`;
     email.removeAttribute('aria-disabled');
+    document.querySelector('[data-home-email]').href = email.href;
     copy.disabled = false;
   }
   document.querySelectorAll('[data-social]').forEach((link) => {

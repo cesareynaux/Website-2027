@@ -3,6 +3,9 @@
   const grid = document.querySelector('#portfolio-grid');
   const listing = document.querySelector('#portfolio-view');
   const projectView = document.querySelector('#project-view');
+  const projectNavigation = document.querySelector('.project-navigation');
+  const previousProjectLink = projectNavigation.querySelector('.project-step-previous');
+  const nextProjectLink = projectNavigation.querySelector('.project-step-next');
   const contactView = document.querySelector('#contact-view');
   let contactReturnHash = '#home';
   const media = document.querySelector('#project-media');
@@ -101,22 +104,24 @@
     activeCard = null;
     hoverVideo.pause();
     hoverVideo.hidden = true;
+    hoverVideo.remove();
   }
   function preview(project, card) {
     stopPreview();
     activeCard = card;
-    if (project.youtubeId && !motion.matches) {
+    if (!project.backgroundVideo && project.youtubeId && !motion.matches && location.protocol !== 'file:') {
       previewTimer = setTimeout(() => {
         if (activeCard !== card || document.body.dataset.view !== 'cases') return;
         youtubePreview = youtubeFrame(project, true);
         youtubePreview.className = 'case-youtube-preview';
-        document.querySelector('.home-background').append(youtubePreview);
+        card.append(youtubePreview);
       }, 220);
       return;
     }
     if (!project.backgroundVideo || motion.matches) return;
     if (hoverVideo.getAttribute('src') !== project.backgroundVideo) hoverVideo.src = project.backgroundVideo;
     hoverVideo.currentTime = 0;
+    card.append(hoverVideo);
     hoverVideo.hidden = false;
     hoverVideo.play().catch(() => { hoverVideo.hidden = true; });
   }
@@ -156,34 +161,46 @@
     stopSmoothScroll();
     panel.scrollTop = 0;
     media.replaceChildren();
-    media.classList.toggle('has-youtube', Boolean(project.youtubeId));
-    const element = project.youtubeId ? youtubeFrame(project) : document.createElement(project.video ? 'video' : 'img');
-    if (project.youtubeId) {
-      // Use the original hosted player; no video downloads are required.
-    } else if (project.video) {
-      element.src = project.video;
-      element.poster = project.image;
-      element.controls = true;
-      element.playsInline = true;
-      element.preload = 'metadata';
+    if (project.video) {
+      const video = document.createElement('video');
+      video.src = project.video;
+      video.poster = project.image;
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.autoplay = !motion.matches;
+      video.controls = false;
+      video.preload = 'metadata';
+      video.setAttribute('aria-label', project.title + ' — teaser');
+      media.append(video);
+      if (!motion.matches) video.play().catch(() => {});
     } else {
-      element.src = project.image;
-      element.alt = project.title;
+      const image = document.createElement('img');
+      image.src = project.image;
+      image.alt = project.title;
+      media.append(image);
     }
-    media.append(element);
-    media.querySelector('.youtube-source')?.remove();
     if (project.youtubeId) {
       const source = document.createElement('a');
       source.className = 'youtube-source';
       source.href = 'https://www.youtube.com/watch?v=' + project.youtubeId;
-      source.textContent = 'Watch on YouTube ↗';
+      source.textContent = 'Watch now ↗';
       source.target = '_blank';
       source.rel = 'noopener noreferrer';
       media.append(source);
     }
     document.querySelector('#project-title').textContent = project.title;
     const lead = document.querySelector('#project-lead');
-    lead.textContent = project.lead;
+    lead.replaceChildren();
+    const leadWords = project.lead.trim().split(/\s+/).filter(Boolean);
+    const split = Math.ceil(leadWords.length / 2);
+    for (const words of [leadWords.slice(0, split), leadWords.slice(split)]) {
+      if (!words.length) continue;
+      const line = document.createElement('span');
+      line.className = 'project-lead-line';
+      line.textContent = words.join(' ');
+      lead.append(line);
+    }
     lead.hidden = !project.lead;
     const description = document.querySelector('#project-description');
     description.replaceChildren();
@@ -195,9 +212,48 @@
   }
 
   let routeVersion = 0;
+  let slideAnimation = null;
+  let requestedSlide = null;
+  let wheelGestureActive = false;
+  let wheelGestureTimer;
+  let wheelDistance = 0;
+  document.addEventListener('wheel', (event) => {
+    if (document.body.dataset.view !== 'project' || event.ctrlKey || event.metaKey || event.shiftKey ||
+        !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY) ||
+        document.querySelector('.navigation.is-open, dialog[open]')) return;
+    event.preventDefault();
+    event.stopPropagation();
+    clearTimeout(wheelGestureTimer);
+    wheelGestureTimer = setTimeout(() => {
+      wheelGestureActive = false;
+      wheelDistance = 0;
+    }, 280);
+    if (wheelGestureActive || projectView.inert || projectNavigation.inert) return;
+    const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1);
+    if (Math.sign(delta) !== Math.sign(wheelDistance)) wheelDistance = 0;
+    wheelDistance += delta;
+    if (Math.abs(wheelDistance) < 40) return;
+    wheelGestureActive = true;
+    const direction = wheelDistance > 0 ? 1 : -1;
+    const current = projects.findIndex((entry) => entry.id === projectView.dataset.project);
+    if (current < 0 || projects.length < 2) return;
+    const target = projects[(current + direction + projects.length) % projects.length];
+    const hash = `#project/${target.id}`;
+    requestedSlide = { hash, direction };
+    window.location.hash = hash;
+  }, { passive: false, capture: true });
+  [[previousProjectLink, -1], [nextProjectLink, 1]].forEach(([link, direction]) => {
+    link.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      requestedSlide = { hash: link.hash, direction };
+    });
+  });
   async function route() {
     stopSmoothScroll();
     const version = ++routeVersion;
+    slideAnimation?.cancel();
+    projectView.classList.remove('is-switching');
+    projectNavigation.inert = false;
     const hash = window.location.hash;
     const project = projects.find((entry) => hash === `#project/${entry.id}`);
     const view = project ? 'project' : hash === '#contact' ? 'contact' : hash === '#cases' || hash.startsWith('#project/') ? 'cases' : 'home';
@@ -205,7 +261,24 @@
       contactReturnHash = lastView === 'project' ? `#project/${projectView.dataset.project}` : lastView === 'cases' ? '#cases' : '#home';
     }
     const outgoingView = lastView === 'project' ? projectView : lastView === 'contact' ? contactView : null;
-    if (outgoingView && !motion.matches) {
+    const currentIndex = projects.findIndex((entry) => entry.id === projectView.dataset.project);
+    const slideProject = lastView === 'project' && project && project.id !== projectView.dataset.project && !motion.matches;
+    const slideDirection = requestedSlide?.hash === hash ? requestedSlide.direction : projects.indexOf(project) > currentIndex ? 1 : -1;
+    requestedSlide = null;
+    const shell = projectView.querySelector('.project-shell');
+    if (slideProject) {
+      setMenuOpen(false);
+      media.querySelector('video')?.pause();
+      projectView.classList.add('is-switching');
+      projectView.inert = true;
+      projectNavigation.inert = true;
+      slideAnimation = shell.animate([
+        { transform: 'translateX(0)' },
+        { transform: `translateX(${-slideDirection * 100}vw)` }
+      ], { duration: 420, easing: 'cubic-bezier(.55, 0, .85, .4)', fill: 'forwards' });
+      await slideAnimation.finished.catch(() => {});
+      if (version !== routeVersion) return;
+    } else if (outgoingView && !motion.matches) {
       media.querySelector('video')?.pause();
       outgoingView.classList.add('is-closing');
       outgoingView.inert = true;
@@ -226,6 +299,21 @@
     document.body.dataset.view = view;
     listing.hidden = view !== 'cases';
     projectView.hidden = view !== 'project';
+    if (view !== 'project') projectView.classList.remove('has-slid');
+    projectNavigation.hidden = view !== 'project';
+    const projectIndex = projects.indexOf(project);
+    if (view === 'project') {
+      const counter = projectNavigation.querySelector('.project-counter');
+      counter.textContent = `${projectIndex + 1}/${projects.length}`;
+      counter.setAttribute('aria-label', `Project ${projectIndex + 1} of ${projects.length}`);
+    }
+    [[previousProjectLink, projects[(projectIndex - 1 + projects.length) % projects.length], 'Previous'], [nextProjectLink, projects[(projectIndex + 1) % projects.length], 'Next']].forEach(([link, target, direction]) => {
+      link.hidden = view !== 'project' || !target;
+      if (target && view === 'project') {
+        link.href = `#project/${target.id}`;
+        link.setAttribute('aria-label', `${direction} project: ${target.title}`);
+      } else link.removeAttribute('href');
+    });
     contactView.hidden = view !== 'contact';
     const contactLink = document.querySelector('.menu-link[href="#contact"]');
     if (view === 'contact') contactLink.setAttribute('aria-current', 'page');
@@ -267,6 +355,20 @@
     }
     lastView = view;
     firstRoute = false;
+    if (slideProject) {
+      slideAnimation.cancel();
+      slideAnimation = shell.animate([
+        { transform: `translateX(${slideDirection * 100}vw)` },
+        { transform: 'translateX(0)' }
+      ], { duration: 520, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'both' });
+      await slideAnimation.finished.catch(() => {});
+      if (version !== routeVersion) return;
+      slideAnimation.cancel();
+      slideAnimation = null;
+      projectView.classList.add('has-slid');
+      projectView.classList.remove('is-switching');
+      projectNavigation.inert = false;
+    }
   }
   [projectView].forEach((overlay) => {
     let startedOutsidePanel = false;
