@@ -93,6 +93,9 @@ document.querySelectorAll('.menu-link').forEach((button, menuIndex) => {
 const intro = document.querySelector('.loading-intro');
 const backgroundVideo = document.querySelector('.home-video');
 backgroundVideo.muted = true;
+const mobileLayout = window.matchMedia('(max-width: 1100px)');
+backgroundVideo.poster = mobileLayout.matches ? 'assets/home-mobile.jpg' : 'assets/wallpaper01.png';
+if (!mobileLayout.matches) backgroundVideo.preload = 'auto';
 backgroundVideo.addEventListener('error', () => { backgroundVideo.hidden = true; });
 backgroundVideo.addEventListener('canplay', () => {
   if (introFinished && !reducedMotion.matches && (!document.body.dataset.view || document.body.dataset.view === 'home')) backgroundVideo.play().catch(() => {});
@@ -127,7 +130,7 @@ else {
     return image;
   });
   const wallpaper = new Image();
-  wallpaper.src = 'assets/wallpaper01.png';
+  wallpaper.src = backgroundVideo.poster;
   Promise.all([...frames.map((image) => image.decode()), wallpaper.decode()]).then(() => {
     if (introFinished) return;
     let start;

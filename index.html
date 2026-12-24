@@ -7,17 +7,20 @@
     <title>CCC — Portfolio</title>
     <link rel="preload" href="assets/fonts/HelveticaNeueLTPro-LtEx.otf" as="font" type="font/otf" crossorigin />
     <link rel="preload" href="assets/fonts/HelveticaNeueLTPro-BlkEx.otf" as="font" type="font/otf" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=project-counter-black-17" />
-    <link rel="preload" href="assets/wallpaper01.png" as="image" />
+    <link rel="stylesheet" href="styles.css?v=close-18" />
+    <link rel="preload" href="assets/wallpaper01.png" as="image" media="(min-width: 1101px)" />
   </head>
   <body class="video-loading">
-    <div class="home-background" aria-hidden="true"><video class="home-video" src="assets/home-banner-original.mp4?v=original-1" poster="assets/wallpaper01.png" muted loop playsinline preload="auto"></video><video class="case-video" muted loop playsinline preload="none" hidden></video></div>
+    <div class="home-background" aria-hidden="true"><video class="home-video" muted loop playsinline preload="none">
+      <source media="(max-width: 1100px)" src="assets/home-mobile.mp4" type="video/mp4" />
+      <source src="assets/home-banner-original.mp4?v=original-1" type="video/mp4" />
+    </video><video class="case-video" muted loop playsinline preload="none" hidden></video></div>
     <div class="menu-backdrop" aria-hidden="true"></div>
     <div class="loading-intro" aria-hidden="true"><img src="assets/loading/frame-0.png" alt="" width="3870" height="2176" /></div>
     <noscript><style>.loading-intro { display: none; } .video-loading * { animation-play-state: running !important; }</style></noscript>
     <header class="header"><a class="logo" href="#home" aria-label="Home"><img src="assets/symbol.svg" alt="CCC" width="57" height="19" /></a></header>
     <main class="home">
-      <h1 class="home-statement">OBSESSED  WITH  MAKING  THINGS  BETTER</h1>
+      <h1 class="home-statement">OBSESSED  WITH  <span>MAKING  THINGS  BETTER</span></h1>
       <div class="navigation">
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="main-menu" aria-expanded="false" disabled><img src="assets/menu-symbol.svg" alt="" width="36" height="34" /></button>
       <nav class="menu" id="main-menu" aria-label="Main navigation" inert>
@@ -34,6 +37,9 @@
         <div class="portfolio-grid" id="portfolio-grid"></div>
       </section>
       <section class="project-view" id="project-view" aria-labelledby="project-title" hidden>
+        <a class="project-close" href="#cases" aria-label="Back to Cases">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4.5 4.5l15 15m0-15-15 15"/></svg>
+        </a>
         <div class="project-shell">
           <article class="project-panel" tabindex="0" aria-label="Project content">
             <div class="project-media" id="project-media"></div>
@@ -55,7 +61,7 @@
             <div class="contact-content">
               <p class="contact-eyebrow">Contact</p>
               <h1 id="contact-title" tabindex="-1">OBSESSED WITH<br />MAKING THINGS BETTER</h1>
-              <p class="contact-introduction">For projects, collaborations or a good conversation.</p>
+              <p class="contact-introduction"><span>For projects, collaborations</span> <span class="contact-continuation">or a good conversation.</span></p>
               <div class="contact-email-row">
                 <a class="contact-email" id="contact-email" aria-disabled="true">Your email here</a>
                 <button class="contact-copy" id="contact-copy" type="button" disabled aria-label="Copy email">Copy <span aria-hidden="true">↗</span></button>
@@ -78,15 +84,15 @@
         <a data-social="linkedin">LinkedIn</a>
         <a data-social="youtube">YouTube</a>
       </nav>
-      <p>© 2026 César Reynaux. All rights reserved. Created with technical precision and human sensitivity.<br />Driven by an obsession with making things better. All third-party trademarks, logos and product names belong to their respective owners.</p>
+      <p>© 2026 César Reynaux. All rights reserved. Created with technical precision and human sensitivity.<br /> Driven by an obsession with making things better. All third-party trademarks, logos and product names belong to their respective owners.</p>
     </footer>
     <dialog id="section-dialog">
       <button class="close" aria-label="Close" type="button">×</button>
       <h1></h1><p>Content coming soon.</p>
     </dialog>
-    <script src="script.js?v=youtube-pages-1"></script>
+    <script src="script.js?v=mobile-1"></script>
     <script src="projects.js?v=bmw-narrative-6"></script>
     <script src="contact.js?v=youtube-pages-1"></script>
-    <script src="portfolio.js?v=project-counter-12"></script>
+    <script src="portfolio.js?v=slik-16"></script>
   </body>
 </html>

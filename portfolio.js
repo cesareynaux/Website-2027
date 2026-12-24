@@ -106,7 +106,9 @@
     hoverVideo.hidden = true;
     hoverVideo.remove();
   }
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
   function preview(project, card) {
+    if (!canHover.matches) return;
     stopPreview();
     activeCard = card;
     if (!project.backgroundVideo && project.youtubeId && !motion.matches && location.protocol !== 'file:') {
@@ -143,6 +145,7 @@
     const image = document.createElement('img');
     image.src = project.image;
     image.alt = '';
+    if (index > 1 && window.matchMedia('(max-width: 640px)').matches) image.loading = 'lazy';
     image.width = 442;
     image.height = 241;
     image.decoding = 'async';
@@ -161,10 +164,10 @@
     stopSmoothScroll();
     panel.scrollTop = 0;
     media.replaceChildren();
-    if (project.video) {
+    const mobile = window.innerWidth <= 1100;
+    if (project.video && (!mobile || !motion.matches)) {
       const video = document.createElement('video');
-      video.src = project.video;
-      video.poster = project.image;
+      video.defaultMuted = true;
       video.muted = true;
       video.loop = true;
       video.playsInline = true;
@@ -172,8 +175,36 @@
       video.controls = false;
       video.preload = 'metadata';
       video.setAttribute('aria-label', project.title + ' — teaser');
-      media.append(video);
-      if (!motion.matches) video.play().catch(() => {});
+
+      if (mobile) {
+        // Keep native play controls out of view until playback actually starts.
+        const cover = document.createElement('img');
+        cover.src = project.image;
+        cover.alt = project.title;
+        media.append(cover);
+        const useLoop = () => {
+          if (!media.contains(video) || projectView.inert) return;
+          video.remove();
+          video.pause();
+          if (motion.matches) return;
+          cover.addEventListener('error', () => { cover.src = project.image; }, { once: true });
+          cover.src = project.video.replace(/\.mp4$/, '.webp?v=720p2');
+        };
+        video.addEventListener('error', useLoop, { once: true });
+        video.addEventListener('playing', () => { video.style.opacity = '1'; });
+        // Some mobile browsers defer play() instead of rejecting it.
+        setTimeout(() => {
+          if (video.paused && !video.currentTime && !document.hidden) useLoop();
+        }, 1800);
+        video.src = project.video;
+        media.append(video);
+        video.play().catch(useLoop);
+      } else {
+        video.poster = project.image;
+        video.src = project.video;
+        media.append(video);
+        if (!motion.matches) video.play().catch(() => {});
+      }
     } else {
       const image = document.createElement('img');
       image.src = project.image;
@@ -234,14 +265,39 @@
     wheelDistance += delta;
     if (Math.abs(wheelDistance) < 40) return;
     wheelGestureActive = true;
-    const direction = wheelDistance > 0 ? 1 : -1;
+    stepProject(wheelDistance > 0 ? 1 : -1);
+  }, { passive: false, capture: true });
+
+  function stepProject(direction) {
     const current = projects.findIndex((entry) => entry.id === projectView.dataset.project);
     if (current < 0 || projects.length < 2) return;
     const target = projects[(current + direction + projects.length) % projects.length];
     const hash = `#project/${target.id}`;
     requestedSlide = { hash, direction };
     window.location.hash = hash;
-  }, { passive: false, capture: true });
+  }
+
+  let swipe = null;
+  panel.addEventListener('touchstart', (event) => {
+    swipe = null;
+    if (event.touches.length !== 1 || window.innerWidth > 1100 ||
+        projectView.inert || projectNavigation.inert || event.target.closest('a, button')) return;
+    const { clientX: x, clientY: y } = event.touches[0];
+    // Leave edge gestures to the browser.
+    if (x > 24 && x < window.innerWidth - 24) swipe = { x, y, route: routeVersion };
+  }, { passive: true });
+  panel.addEventListener('touchcancel', () => { swipe = null; });
+  panel.addEventListener('touchend', (event) => {
+    const start = swipe;
+    swipe = null;
+    if (!start || event.touches.length || start.route !== routeVersion ||
+        projectView.inert || projectNavigation.inert || document.querySelector('.navigation.is-open, dialog[open]')) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+    stepProject(dx < 0 ? 1 : -1);
+  }, { passive: true });
   [[previousProjectLink, -1], [nextProjectLink, 1]].forEach(([link, direction]) => {
     link.addEventListener('click', (event) => {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -292,9 +348,9 @@
     const previousProject = projectView.dataset.project;
     if (lastView === 'cases') galleryScroll = window.scrollY;
     stopPreview();
+    media.querySelector('video')?.pause();
     media.replaceChildren();
     resetGridMotion();
-    media.querySelector('video')?.pause();
     setMenuOpen(false);
     document.body.dataset.view = view;
     listing.hidden = view !== 'cases';
@@ -370,9 +426,10 @@
       projectNavigation.inert = false;
     }
   }
-  [projectView].forEach((overlay) => {
+  [projectView, contactView].forEach((overlay) => {
     let startedOutsidePanel = false;
     overlay.addEventListener('pointerdown', (event) => {
+      if (overlay === contactView && !window.matchMedia('(max-width: 1100px)').matches) return;
       startedOutsidePanel = event.button === 0 && !event.target.closest('.project-panel, .project-close');
     });
     overlay.addEventListener('click', (event) => {
