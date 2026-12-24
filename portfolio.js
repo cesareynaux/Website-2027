@@ -245,28 +245,6 @@
   let routeVersion = 0;
   let slideAnimation = null;
   let requestedSlide = null;
-  let wheelGestureActive = false;
-  let wheelGestureTimer;
-  let wheelDistance = 0;
-  document.addEventListener('wheel', (event) => {
-    if (document.body.dataset.view !== 'project' || event.ctrlKey || event.metaKey || event.shiftKey ||
-        !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY) ||
-        document.querySelector('.navigation.is-open, dialog[open]')) return;
-    event.preventDefault();
-    event.stopPropagation();
-    clearTimeout(wheelGestureTimer);
-    wheelGestureTimer = setTimeout(() => {
-      wheelGestureActive = false;
-      wheelDistance = 0;
-    }, 280);
-    if (wheelGestureActive || projectView.inert || projectNavigation.inert) return;
-    const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1);
-    if (Math.sign(delta) !== Math.sign(wheelDistance)) wheelDistance = 0;
-    wheelDistance += delta;
-    if (Math.abs(wheelDistance) < 40) return;
-    wheelGestureActive = true;
-    stepProject(wheelDistance > 0 ? 1 : -1);
-  }, { passive: false, capture: true });
 
   function stepProject(direction) {
     const current = projects.findIndex((entry) => entry.id === projectView.dataset.project);
