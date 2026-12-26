@@ -362,18 +362,18 @@
       homeVideo.play().catch(() => {});
     }
     if (view === 'contact') {
-      document.title = 'Contact — CCC';
+      document.title = 'Contact — César Reynaux — Audiovisual Strategist';
       contactView.querySelector('.contact-panel').scrollTop = 0;
       window.scrollTo(0, 0);
       if (!firstRoute) document.querySelector('#contact-title').focus({ preventScroll: true });
     } else if (project) {
       projectView.dataset.project = project.id;
       renderProject(project);
-      document.title = `${project.title} — CCC`;
+      document.title = `${project.title} — César Reynaux — Audiovisual Strategist`;
       window.scrollTo(0, 0);
       if (!firstRoute) document.querySelector('#project-title').focus({ preventScroll: true });
     } else if (view === 'cases') {
-      document.title = 'Cases — CCC';
+      document.title = 'Cases — César Reynaux — Audiovisual Strategist';
       window.scrollTo(0, lastView === 'project' ? galleryScroll : 0);
       if (!firstRoute) {
         const target = lastView === 'project' ? grid.querySelector(`[data-project="${previousProject}"]`) : document.querySelector('#portfolio-title');
@@ -384,7 +384,7 @@
         target?.focus({ preventScroll: true });
       }
     } else {
-      document.title = 'CCC — Portfolio';
+      document.title = 'César Reynaux — Audiovisual Strategist';
       window.scrollTo(0, 0);
     }
     lastView = view;
