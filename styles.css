@@ -52,6 +52,8 @@ body:not([data-view='home']) .home-statement { display: none; }
 .preview { pointer-events: none; position: absolute; top: 0; right: calc(100% + 130px); width: clamp(160px, 16.75vw, 428px); aspect-ratio: 2397 / 1184; border-radius: 16px; background: transparent url('assets/portfolio-preview.png?v=4') center / cover no-repeat; opacity: 0; transform: translateY(8px); transition: opacity 180ms, transform 220ms; }
 .cases:has(.menu-link:hover) .preview, .cases:has(.menu-link:focus-visible) .preview, .cases.is-open .preview { opacity: 1; transform: translateY(0); }
 .contact-preview { background-image: url('assets/contact-preview.png?v=3'); aspect-ratio: 2391 / 1194; }
+.about-preview { background-image: url('assets/about/menu-preview.png'); aspect-ratio: 2384 / 1229; }
+.about-menu-item:has(.menu-link:hover) .preview, .about-menu-item:has(.menu-link:focus-visible) .preview { opacity: 1; transform: translateY(0); }
 .contact-menu-item:has(.menu-link:hover) .preview, .contact-menu-item:has(.menu-link:focus-visible) .preview { opacity: 1; transform: translateY(0); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 dialog { color: #fff; background: #252727; border: 1px solid #555; padding: 48px; width: min(480px, 90vw); }
@@ -310,7 +312,7 @@ body:has(#project-view.is-closing) .project-navigation { visibility: hidden; }
 }
 
 /* About — typography and spacing matched to the Figma reference. */
-body[data-view='about'] .home-background { background-image: url('assets/about/background.png?v=4'); }
+body[data-view='about'] .home-background { background-image: linear-gradient(rgb(0 0 0 / 20%), rgb(0 0 0 / 20%)), url('assets/about/background.png?v=4'); }
 html:has(body[data-view='about']), body[data-view='about'] { overflow: hidden; height: 100svh; }
 .about-panel { position: relative; display: grid; place-items: center; padding: 0; overflow: hidden; background: transparent; box-shadow: none; border-radius: 0; }
 .about-view { padding: 0; }
@@ -320,6 +322,11 @@ html:has(body[data-view='about']), body[data-view='about'] { overflow: hidden; h
 .about-copy h1 { margin: 0 0 50.4px; font-family: 'Helvetica Neue LT Pro Extended', Arial, sans-serif; font-size: 28.8px; font-weight: 300; -webkit-text-stroke: .15px currentColor; line-height: 1.4; text-transform: uppercase; letter-spacing: 0; }
 .about-description { max-width: 76%; margin-inline: auto; font-family: 'Helvetica Provided', Helvetica, Arial, sans-serif; font-weight: 400; font-size: 16.2px; line-height: 1.2; letter-spacing: .07em; }
 .about-description p { margin: 0; }
+.about-copy h1, .about-description p, .about-signature { position: relative; }
+body[data-view='about'] .about-copy h1, body[data-view='about'] .about-description, body[data-view='about'] .about-signature, body[data-view='about'] .about-logo { animation: statement-enter 250ms ease .1s both; }
+body[data-view='about'] .about-description { animation-delay: .25s; }
+body[data-view='about'] .about-signature { animation-delay: .4s; }
+body[data-view='about'] .about-logo { animation-delay: .55s; }
 .about-logo { display: block; width: 28.8px; height: auto; margin: 59.4px auto 0; filter: brightness(0) invert(80.392157%); }
 .about-signature { margin: 39.6px auto 0; width: max-content; max-width: 100%; color: #cdcdcd; text-align: center; font: 500 16px/1.4 'Helvetica Neue LT Pro Extended', Arial, sans-serif; white-space: break-spaces; letter-spacing: 1em; }
 @media (min-width: 1101px) { .about-signature { font-size: clamp(14px, 1vw, 16px); } }
