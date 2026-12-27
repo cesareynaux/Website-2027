@@ -7,6 +7,8 @@
   const previousProjectLink = projectNavigation.querySelector('.project-step-previous');
   const nextProjectLink = projectNavigation.querySelector('.project-step-next');
   const contactView = document.querySelector('#contact-view');
+  const aboutView = document.querySelector('#about-view');
+  let aboutReturnHash = '#home';
   let contactReturnHash = '#home';
   const media = document.querySelector('#project-media');
   const panel = document.querySelector('.project-panel');
@@ -290,11 +292,14 @@
     projectNavigation.inert = false;
     const hash = window.location.hash;
     const project = projects.find((entry) => hash === `#project/${entry.id}`);
-    const view = project ? 'project' : hash === '#contact' ? 'contact' : hash === '#cases' || hash.startsWith('#project/') ? 'cases' : 'home';
+    const view = project ? 'project' : hash === '#about' ? 'about' : hash === '#contact' ? 'contact' : hash === '#cases' || hash.startsWith('#project/') ? 'cases' : 'home';
+    if (view === 'about' && lastView !== 'about') {
+      aboutReturnHash = lastView === 'project' ? `#project/${projectView.dataset.project}` : lastView === 'contact' ? '#contact' : lastView === 'cases' ? '#cases' : '#home';
+    }
     if (view === 'contact' && lastView !== 'contact') {
       contactReturnHash = lastView === 'project' ? `#project/${projectView.dataset.project}` : lastView === 'cases' ? '#cases' : '#home';
     }
-    const outgoingView = lastView === 'project' ? projectView : lastView === 'contact' ? contactView : null;
+    const outgoingView = lastView === 'project' ? projectView : lastView === 'contact' ? contactView : lastView === 'about' ? aboutView : null;
     const currentIndex = projects.findIndex((entry) => entry.id === projectView.dataset.project);
     const slideProject = lastView === 'project' && project && project.id !== projectView.dataset.project && !motion.matches;
     const slideDirection = requestedSlide?.hash === hash ? requestedSlide.direction : projects.indexOf(project) > currentIndex ? 1 : -1;
@@ -323,6 +328,8 @@
     projectView.inert = false;
     contactView.classList.remove('is-closing');
     contactView.inert = false;
+    aboutView.classList.remove('is-closing');
+    aboutView.inert = false;
     const previousProject = projectView.dataset.project;
     if (lastView === 'cases') galleryScroll = window.scrollY;
     stopPreview();
@@ -331,6 +338,10 @@
     resetGridMotion();
     setMenuOpen(false);
     document.body.dataset.view = view;
+    aboutView.hidden = view !== 'about';
+    const aboutLink = document.querySelector('.menu-link[href="#about"]');
+    if (view === 'about') aboutLink.setAttribute('aria-current', 'page');
+    else aboutLink.removeAttribute('aria-current');
     listing.hidden = view !== 'cases';
     projectView.hidden = view !== 'project';
     if (view !== 'project') projectView.classList.remove('has-slid');
@@ -361,7 +372,11 @@
     } else if (!document.body.classList.contains('video-loading') && !motion.matches) {
       homeVideo.play().catch(() => {});
     }
-    if (view === 'contact') {
+    if (view === 'about') {
+      document.title = 'About — César Reynaux — Audiovisual Strategist';
+      window.scrollTo(0, 0);
+      if (!firstRoute) aboutView.querySelector('.about-panel').focus({ preventScroll: true });
+    } else if (view === 'contact') {
       document.title = 'Contact — César Reynaux — Audiovisual Strategist';
       contactView.querySelector('.contact-panel').scrollTop = 0;
       window.scrollTo(0, 0);
@@ -420,6 +435,7 @@
     if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
     if (document.body.dataset.view === 'project') window.location.hash = 'cases';
     if (document.body.dataset.view === 'contact') window.location.hash = contactReturnHash;
+    if (document.body.dataset.view === 'about') window.location.hash = aboutReturnHash;
   });
   window.addEventListener('hashchange', route);
   route();
