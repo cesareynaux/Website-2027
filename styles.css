@@ -319,9 +319,9 @@ html:has(body[data-view='about']), body[data-view='about'] { overflow: hidden; h
 .about-view .project-shell { width: 100%; max-width: none; }
 .about-panel { display: block; overflow-y: auto; }
 .about-copy { position: relative; width: 90%; margin-inline: auto; padding-top: 53.5svh; padding-bottom: 64px; color: #cdcdcd; text-align: center; }
-.about-copy h1 { margin: 0 0 50.4px; font-family: 'Helvetica Neue LT Pro Extended', Arial, sans-serif; font-size: 28.8px; font-weight: 300; -webkit-text-stroke: .15px currentColor; line-height: 1.4; text-transform: uppercase; letter-spacing: 0; }
+.about-copy h1 { margin: 0 0 50.4px; font-family: 'Helvetica Neue LT Pro Extended', Arial, sans-serif; font-size: 28.8px; font-weight: 300; -webkit-text-stroke: .15px currentColor; line-height: 1.4; text-transform: uppercase; letter-spacing: 0; text-wrap: balance; }
 .about-description { max-width: 76%; margin-inline: auto; font-family: 'Helvetica Provided', Helvetica, Arial, sans-serif; font-weight: 400; font-size: 16.2px; line-height: 1.2; letter-spacing: .07em; }
-.about-description p { margin: 0; }
+.about-description p { margin: 0; text-wrap: pretty; }
 .about-copy h1, .about-description p, .about-signature { position: relative; }
 body[data-view='about'] .about-copy h1, body[data-view='about'] .about-description, body[data-view='about'] .about-signature, body[data-view='about'] .about-logo { animation: statement-enter 250ms ease .1s both; }
 body[data-view='about'] .about-description { animation-delay: .25s; }
@@ -341,10 +341,14 @@ body[data-view='about'] .about-logo { animation-delay: .55s; }
   .about-signature { font-size: 12px; line-height: 1.5; }
 }
 @media (max-width: 700px) {
-  .about-copy { width: auto; margin-inline: 24px; padding-top: 39svh; padding-bottom: 40px; }
-  .about-copy h1 { margin-bottom: 25.2px; font-size: clamp(18px, 4.05vw, 28.8px); }
-  .about-description { max-width: 100%; }
-  .about-description p + p { margin-top: 10.8px; }
-  .about-signature { margin-top: 25.2px; }
-  .about-logo { margin-top: 39.6px; }
+  body[data-view='about'] .home-background { background-position: 64% center; }
+  .about-copy { width: 80%; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; margin-inline: auto; padding: 48svh 0 max(48px, env(safe-area-inset-bottom)); text-align: center; }
+  .about-copy h1 { width: calc(100vw - 32px); align-self: center; margin-bottom: clamp(28px, 7.5vw, 50px); font-size: 14px; line-height: 1.25; }
+  .about-title-first { display: block; white-space: nowrap; }
+  .about-title-rest { display: block; white-space: nowrap; }
+  .about-description { width: calc(100vw - 40px); max-width: none; align-self: center; margin-inline: 0; font-size: 12px; line-height: 1.15; letter-spacing: .07em; }
+  .about-description p + p { margin-top: 0; }
+  .about-signature { display: grid; justify-items: center; width: calc(100vw - 40px); max-width: none; flex-shrink: 0; align-self: center; margin: clamp(30px, 8vw, 54px) 0 0; padding-left: 0; font-size: clamp(9px, 1.65vw, 11px); letter-spacing: .45em; line-height: 2.5; white-space: normal; }
+  .about-signature span { display: block; width: 100%; margin: 0; padding-left: .45em; text-align: center; white-space: pre; }
+  .about-logo { width: clamp(24px, 4.5vw, 30px); margin-top: clamp(42px, 10vw, 66px); }
 }
